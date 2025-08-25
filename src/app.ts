@@ -12,6 +12,8 @@ app.use(bodyParser.urlencoded({ extended: false }));
 const PORT = 3000;
 
 app.use(express.json());
+
+// TODO: add authen middleware
 app.use('/book', bookRoutes);
 app.use(errorHandler);
 
