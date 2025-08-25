@@ -1,0 +1,52 @@
+#
+# Common Node.js files and folders to ignore
+#
+
+# The "node_modules" folder. This is where npm installs your dependencies.
+# It should not be committed to Git as it can be easily restored using 'npm install'.
+node_modules/
+
+# A project's dependencies can be installed using npm.
+# So, it's a good practice to commit the 'package-lock.json' to Git.
+# You should however ignore the following:
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# This file is created by npm when running 'npm audit fix'.
+.npmrc
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Editor directories and files
+.idea/ # WebStorm/IntelliJ
+.vscode/ # VS Code
+.DS_Store # macOS
+Thumbs.db # Windows
+
+# Environment variables
+# This file often contains sensitive information like API keys or database credentials.
+# It should be ignored and managed separately (e.g., using a `.env.example` file).
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build artifacts
+dist/
+build/
+coverage/
+
+# Misc
+*.pid
+*.seed
+*.pid.lock
+
+# Test artifacts
+/coverage
+.nyc_output
