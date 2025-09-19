@@ -6,12 +6,12 @@
     "test": "jest",
     "build": "babel src --out-dir dist --extensions .ts",
     "start": "ts-node-dev --respawn --transpile-only src/app.ts",
-    "deps": "rm -rf node_modules package-lock.json && npm install",
+    "deps": "rm -rf node_modules package-lock.json && npm install && npm test && npm build",
     "lint": "eslint --ext .ts"
   },
   "overrides": {
     "glob": "^10.3.3",
-    "rimraf": "^6.0.1",
+    "rimraf": "^3.0.2",
     "core-js": "^3.37.0",
     "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
     "fsevents": "^2.3.3"
@@ -83,7 +83,7 @@
     "node-mocks-http": "^1.17.2",
     "nyc": "^17.1.0",
     "prettier": "^3.6.2",
-    "rimraf": "^6.0.1",
+    "rimraf": "^3.0.2",
     "shelljs": "^0.10.0",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
