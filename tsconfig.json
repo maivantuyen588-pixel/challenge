@@ -20,5 +20,6 @@
     "noImplicitAny": false,
     "noImplicitReturns": false
     
-  }
+  },
+  "exclude": ["eslint.config.mts"]
 }
