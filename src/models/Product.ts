@@ -1,9 +1,8 @@
-import moment from 'moment'
 import sequelize from '../db/sequelize'
 import Sequelize from 'sequelize'
 
-const Book = sequelize.define(
-    'book',
+const Product = sequelize.define(
+    'product',
     {
         id: {
             type: Sequelize.INTEGER,
@@ -12,29 +11,34 @@ const Book = sequelize.define(
             autoIncrement: true,
             field: 'id' 
         },
-        title: {
+        name: {
             type: Sequelize.STRING,
             allowNull: false,
-            field: 'title'
+            field: 'name'
         },
-        author: {
+        category: {
             type: Sequelize.STRING,
-            field: 'author',
+            field: 'category',
+            allowNull: false
+        },
+        price: {
+            field: 'price',
+            type: Sequelize.NUMBER,
+            allowNull: false,
+            defaultValue: 0
+        },
+        description: {
+            field: 'description',
+            type: Sequelize.TEXT,
             allowNull: true,
             defaultValue: ''
-        },
-        publishedDate: {
-            field: 'published_date',
-            type: Sequelize.DATE,
-            allowNull: true,
-            defaultValue: null
         }
     },
     {
         timestamps: true,
         underscored: true,
-        tableName: 'books',
+        tableName: 'products',
     }
 )
 
-export default Book
+export default Product
