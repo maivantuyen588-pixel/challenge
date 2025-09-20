@@ -47,9 +47,6 @@ export class DTOAllProduct {
   @Min(1)
   size: number = 10
 
-  @Transform(({ value }) => String(value), { toClassOnly: true })
-  @IsString()
-  name: string
 
   @IsIn(Object.values(ProductCategory), {
     message: `Category must be one of the following values: ${Object.values(ProductCategory).join(', ')}`,

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "jest",
+    "test": "jest --verbose",
     "build": "babel src --out-dir dist --extensions .ts",
     "start:prod": "node dist/app.js",
     "start": "ts-node-dev --respawn --transpile-only src/app.ts",
