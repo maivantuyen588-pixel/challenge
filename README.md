@@ -12,6 +12,7 @@ docker compose up
 ```
 
 This will:
+- Build service image and run test case.
 - Start the MySQL container and the Node.js service.
 - Automatically create the **database**.
 - Automatically run **migrations** to initialize tables.
