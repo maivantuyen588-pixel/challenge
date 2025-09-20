@@ -1,10 +1,11 @@
 {
-  "name": "problem_5",
+  "name": "99tech_code_challenge",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
     "test": "jest",
     "build": "babel src --out-dir dist --extensions .ts",
+    "start:prod": "node dist/app.js",
     "start": "ts-node-dev --respawn --transpile-only src/app.ts",
     "deps": "rm -rf node_modules package-lock.json && npm install && npm test && npm build",
     "lint": "eslint --ext .ts"

@@ -1,0 +1,51 @@
+
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: node-app-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: test
+      MYSQL_USER: node-app
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - node-app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  node-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DATABASE_HOST=mysql
+      - DATABASE_PORT=3306
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=123456
+      - DATABASE_DATABASENAME=test
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - node-app-network
+    command: sh -c "npx sequelize-cli db:migrate --env prod && npm run start:prod"
+
+volumes:
+  mysql_data:
+
+networks:
+  node-app-network:
+    driver: bridge
